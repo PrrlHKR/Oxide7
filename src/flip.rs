@@ -47,12 +47,12 @@ pub fn cancel() { post(CANCEL, 0); }
 struct Sheet { h: isize, v: IDCompositionVisual, fx: IDCompositionEffectGroup, mx: IDCompositionMatrixTransform3D, thumb: isize, size: (f32, f32), center: (f32, f32) }
 type Shared = unsafe extern "system" fn(HWND, HWND, u32, *mut DWM_THUMBNAIL_PROPERTIES, *mut core::ffi::c_void, *mut *mut core::ffi::c_void, *mut isize) -> HRESULT;
 
-type M = [[f32; 4]; 4];
+pub type M = [[f32; 4]; 4];
 fn mul(a: &M, b: &M) -> M { let mut o = [[0.0; 4]; 4]; for i in 0..4 { for j in 0..4 { o[i][j] = (0..4).map(|k| a[i][k] * b[k][j]).sum(); } } o }
 fn shift(x: f32, y: f32, z: f32) -> M { [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [x, y, z, 1.0]] }
 
 /// Where a sheet goes. `t` runs from 0 (its place on the desktop) to 1 (in the stack), `depth` counts sheets back from the front.
-fn place(size: (f32, f32), center: (f32, f32), scr: (f32, f32), t: f32, depth: f32) -> M {
+pub fn place(size: (f32, f32), center: (f32, f32), scr: (f32, f32), t: f32, depth: f32) -> M {
     let (w, h) = scr;
     let k = 1.0 + ((0.47 * w / size.0).min(0.56 * h / size.1).min(0.62) - 1.0) * t;
     let (yaw, tilt, d) = (0.62 * t, 0.21 * t, 1.75 * w);
@@ -67,7 +67,7 @@ fn place(size: (f32, f32), center: (f32, f32), scr: (f32, f32), t: f32, depth: f
     let eye = [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, -1.0 / d], [0.0, 0.0, 0.0, 1.0]];
     mul(&mul(&mul(&mul(&mul(&own, &turn), &lean), &at), &eye), &shift(w / 2.0, h / 2.0, 0.0))
 }
-fn project(m: &M, x: f32, y: f32) -> (f32, f32) {
+pub fn project(m: &M, x: f32, y: f32) -> (f32, f32) {
     let v: Vec<f32> = (0..4).map(|j| x * m[0][j] + y * m[1][j] + m[3][j]).collect();
     (v[0] / v[3], v[1] / v[3])
 }
@@ -77,7 +77,7 @@ fn inside(m: &M, size: (f32, f32), p: (f32, f32)) -> bool {
 }
 /// Place in the stack and opacity of sheet `i` when the stack has been turned to `pos`.
 /// The one that leaves the front flies towards the viewer, then comes back at the far end.
-fn slot(i: usize, n: usize, pos: f32) -> (f32, f32) {
+pub fn slot(i: usize, n: usize, pos: f32) -> (f32, f32) {
     let r = (i as f32 - pos).rem_euclid(n as f32);
     let f = r - (n as f32 - 1.0);
     if n < 2 || f <= 0.0001 || f > 0.9999 { return (if f > 0.9999 && n > 1 { 0.0 } else { r }, 1.0); }

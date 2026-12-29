@@ -1,10 +1,43 @@
-# Oxide7
+<p align="center"><img src="docs/images/hero.webp" width="100%" alt="The mouse runs along the taskbar, buttons light up in the color of their icon, the orb glows and the Start menu opens"></p>
+<p align="center"><img src="assets/oxide7.png" width="96" alt=""></p>
+<h1 align="center">Oxide7</h1>
+<p align="center">It's 2009 again. The Windows 7 taskbar, Start menu and Flip 3D for Windows 10 and 11, rebuilt in Rust.</p>
 
-![icon](assets/oxide7.png)
+Oxide7 takes the place of Explorer's taskbar while it runs and puts everything back when it exits. One native program:
+no injected DLLs, no changed system files. The glass, the orb and every button are drawn in code, and the program contains no
+Microsoft artwork.
 
-The Windows 7 taskbar, Start menu and Flip 3D for Windows 10 and 11, in Rust. It takes the place of Explorer's taskbar
-while it runs and puts everything back when it exits. It injects nothing into other programs and contains no Microsoft
-artwork.
+> **State: 0.1, early.** Tested on Windows 10 22H2. Windows 11 is written for, but not tested yet.
+
+## What it does
+
+**The glass** is tinted by your Windows accent color, as Personalization did it then, or by the wallpaper the way Mica does.
+Buttons light up under the mouse in the color of their icon, and several windows of one program stack up as extra edges.
+
+**The orb** glows. Prefer another one? Use the Smoother orb or a picture of your own.
+
+![The orb at rest, lit and pressed](docs/images/orb.png)
+
+**Flip 3D** is back on <kbd>Win</kbd>+<kbd>Tab</kbd>, with live windows.
+
+<p align="center"><img src="docs/images/flip3d.webp" width="100%" alt="Open windows lean back into the screen as a stack and turn one by one"></p>
+
+**The Start menu** is a Rust port of Open-Shell's and reads its skins. Programs with recent files have an arrow; rest the
+mouse on one to see its list. Folders such as Computer and Control Panel can open as popout menus.
+
+**Four modes**: *2009* is Windows 7 as it was, *Light* and *Dark* bring it up to date, and *Follow Windows* switches between
+those two along with Windows.
+
+![The 2009, Light and Dark modes side by side](docs/images/modes.webp)
+
+**Every display** gets a taskbar that lists all windows, only its own, or its own with everything on the main one. Each bar
+can sit at any of the four edges.
+
+**The rest of 2009**: Aero Peek, live thumbnails, jump lists, the notification area flyout, volume and clock flyouts,
+toolbars, auto-hide, small icons, and the original right-click menu with Cascade, Stacked and Side by side.
+
+<sub>The pictures are rendered by `oxide7 --demo`: the program's own drawing code over a made-up desktop with mock
+windows. The wallpaper in them is Microsoft's, from Windows 7; it is not part of Oxide7 or its license.</sub>
 
 ## Run
 
@@ -19,42 +52,17 @@ that by itself.
 
 | Keys | Does |
 |---|---|
-| Win | opens this Start menu |
-| Shift+Win | opens the Start menu of Windows |
-| Win+1 ... Win+0 | opens or switches to that program on the taskbar |
-| Win+Tab | Flip 3D: Tab, arrows or the mouse wheel turn the stack, letting go of Win picks the front window, Esc cancels |
-| Ctrl+Win+Tab | Flip 3D that stays open; Enter or a click picks a window |
+| <kbd>Win</kbd> | opens this Start menu |
+| <kbd>Shift</kbd>+<kbd>Win</kbd> | opens the Start menu of Windows |
+| <kbd>Win</kbd>+<kbd>1</kbd> ... <kbd>0</kbd> | opens or switches to that program on the taskbar |
+| <kbd>Win</kbd>+<kbd>Tab</kbd> | Flip 3D: Tab, arrows or the mouse wheel turn the stack, letting go of Win picks the front window, Esc cancels |
+| <kbd>Ctrl</kbd>+<kbd>Win</kbd>+<kbd>Tab</kbd> | Flip 3D that stays open; Enter or a click picks a window |
 
 Everything else with the Windows key stays as it was. Flip 3D can be turned off in *Properties > Appearance*, which gives
 Win+Tab back to Task View.
 
-## Taskbar
-
-Right-click it for the Windows 7 menu: Toolbars, Cascade, Stacked, Side by side, Show the desktop, Task Manager,
-Lock the taskbar, Properties. Unlocked, drag an empty spot to another edge or another height. Middle-click a button to open
-the program once more.
-
-Properties has: auto-hide, small icons, edge for each display, button combining, a taskbar on every display and which
-windows each lists (all; only its own; its own with everything on the main one), Aero Peek, toolbars, glass color (Windows
-accent, Mica blend of wallpaper and theme, or custom), intensity, and the orb.
-
-## Modes
-
-*Properties > Appearance > Mode*:
-
-- **2009**: Windows 7 as it was. The default.
-- **Light**: pale glass with dark text.
-- **Dark**: dark glass, menus, jump lists and Start menu.
-- **Follow Windows**: light or dark, whichever Windows uses for its own taskbar.
-
-The Properties window itself always uses the standard Windows colors.
-
-## Start menu
-
-Programs with recent files or tasks have an arrow; rest the mouse on one to see its list. *Open folders on the right side as
-menus* turns Computer, Control Panel, Documents and the others into popout menus and adds Recent Items.
-
-It reads Open-Shell skins (`.skin`, `.skin7`) from `Skins` beside the program and from an installed Open-Shell.
+Middle-click a taskbar button to open the program once more. Unlock the taskbar to drag it to another edge or height. All
+settings are under right-click > Properties.
 
 ## Limits
 
@@ -66,7 +74,7 @@ It reads Open-Shell skins (`.skin`, `.skin7`) from `Skins` beside the program an
 ## Build
 
 `cargo build --release` with the MSVC toolchain, then copy `Skins` next to `target/release/oxide7.exe`. `cargo test` runs the
-tests. `oxide7.exe --preview DIR` draws every skin to PNG files.
+tests. `oxide7.exe --preview DIR` draws every skin, and `--demo DIR` the frames of the pictures above.
 
 ## License and credits
 

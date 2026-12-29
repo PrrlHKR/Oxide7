@@ -709,13 +709,15 @@ pub fn load_skin(cfg: &Config, dpi: i32, fonts: &mut Fonts) -> Option<Rc<Skin>> 
 fn clear_glass(c: &mut Canvas, k: f32) {
     let (w, h) = (c.pm.width() as usize, c.pm.height() as usize);
     let keep = if look() == 0 { 0.76 } else { 1.0 };
+    // Dark text needs a milky glass.
+    let pale = if look() == 1 { 0.50 } else { 0.0 };
     for (i, q) in c.pm.data_mut().chunks_exact_mut(4).enumerate() {
         if q[3] == 0 || q[3] == 255 { continue; }
         let d = ((i % w) as f32 + (i / w) as f32 * 0.55) / (w as f32);
         // Two bands of light: a wide soft one and a narrow one beside it, both fading downwards.
         let band = |a: f32, b: f32| if d > a && d < b { ((d - a) / (b - a)).powf(1.5) } else { 0.0 };
         let light = (0.13 * band(0.62, 0.98) + 0.08 * band(1.02, 1.12)) * (1.0 - 0.6 * (i / w) as f32 / h as f32);
-        for t in q.iter_mut() { let v = *t as f32 * keep; *t = (v + (255.0 - v) * light) as u8; }
+        for t in q.iter_mut() { let v = *t as f32 * keep; let v = v + (255.0 - v) * pale; *t = (v + (255.0 - v) * light) as u8; }
     }
     let (r, l) = (R::new(0.0, 0.0, w as f32, h as f32), k.floor().max(1.0));
     c.frame(r, 6.0 * k, Fill::Solid(rgba(0x04182C, 0.70)), l);

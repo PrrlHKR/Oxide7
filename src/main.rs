@@ -1,6 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(dead_code)]
-mod accent; mod app; mod config; mod dialog; mod flip; mod gfx; mod jump; mod keys; mod popup; mod preview; mod shell; mod skin; mod startdata; mod startmenu; mod sys; mod tasks; mod theme; mod tray; mod util;
+mod accent; mod app; mod config; mod demo; mod dialog; mod flip; mod gfx; mod jump; mod keys; mod popup; mod preview; mod shell; mod skin; mod startdata; mod startmenu; mod sys; mod tasks; mod theme; mod tray; mod util;
 use windows::core::*;
 use windows::Win32::Foundation::*;
 
@@ -15,6 +15,7 @@ fn main() {
         if has("--restore") { return shell::restore_explorer(); }
         if let Some(d) = val("--preview") { return preview::run(&d); }
         if let Some(f) = val("--icon") { return preview::icon(&f); }
+        if let Some(d) = val("--demo") { return demo::run(&d); }
         // A second copy would fight the first over the tray.
         let m = windows::Win32::System::Threading::CreateMutexW(None, true, w!("Local\\Oxide7SingleInstance"));
         if GetLastError() == ERROR_ALREADY_EXISTS || m.is_err() { return; }
