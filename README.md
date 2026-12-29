@@ -41,7 +41,8 @@ windows. The wallpaper in them is Microsoft's, from Windows 7; it is not part of
 
 ## Run
 
-Start `oxide7.exe` with the `Skins` folder beside it. To leave, right-click the taskbar > Properties > Exit taskbar.
+Download the zip from the [latest release](https://github.com/PrrlHKR/Oxide7/releases/latest), unpack it anywhere and start
+`oxide7.exe`, keeping the `Skins` folder beside it. The file is not signed, so Windows may warn about it the first time. To leave, right-click the taskbar > Properties > Exit taskbar.
 
 If the original taskbar ever stays away after a crash, run `oxide7.exe --restore`. A small watchdog process normally does
 that by itself.
